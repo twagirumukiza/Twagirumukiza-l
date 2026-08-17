@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twagirumukiza — Dossier GRC &amp; Cybersécurité</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+  :root{
+    --navy-950:#0A121C;
+    --navy-900:#0F1B29;
+    --navy-800:#172940;
+    --navy-700:#223a56;
+    --paper:#ECE6D6;
+    --paper-line:#d8cfb6;
+    --ink:#1B2430;
+    --gold:#C9A227;
+    --gold-soft:#e8c65a;
+    --red:#A6392B;
+    --mist:#8CA0B3;
+    --mist-dim:#5C7086;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--mist);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+  }
+
+  h1,h2,h3{
+    font-family:'Source Serif 4', serif;
+    color:#F2EEE1;
+    margin:0;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:18px; height:1px; background:var(--gold); display:inline-block; }
+
+  a{color:inherit;}
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,18,28,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(140,160,179,0.15);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    color:#F2EEE1; font-size:13px; letter-spacing:0.04em; font-weight:600;
+    text-decoration:none;
+  }
+  .brand .mark{
+    width:28px; height:28px; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-size:11px; font-weight:700;
+  }
+  nav.links{ display:flex; gap:26px; align-items:center;}
+  nav.links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--mist); text-decoration:none;
+    padding-bottom:3px; border-bottom:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{ color:var(--gold-soft); border-color:var(--gold);}
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--navy-950); background:var(--gold);
+    padding:9px 14px; text-decoration:none; font-weight:700;
+    transition:background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{ background:var(--gold-soft);}
+
+  @media (max-width:820px){ nav.links{ display:none; } }
+
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(140,160,179,0.15);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-120px; top:-120px; width:480px; height:480px;
+    border:1px solid rgba(201,162,39,0.12); border-radius:50%;
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:center; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:48px;} }
+
+  .hero h1{ font-size:clamp(34px, 4.6vw, 54px); line-height:1.08; margin:18px 0 22px; }
+  .hero h1 em{ font-style:normal; color:var(--gold-soft); }
+  .hero p.lede{ font-size:16.5px; line-height:1.7; color:var(--mist); max-width:52ch; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; padding:13px 20px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{ background:var(--gold); color:var(--navy-950); border-color:var(--gold);}
+  .btn-primary:hover, .btn-primary:focus-visible{ background:var(--gold-soft); transform:translateY(-1px);}
+  .btn-ghost{ background:transparent; color:var(--mist); border-color:var(--mist-dim);}
+  .btn-ghost:hover, .btn-ghost:focus-visible{ color:#F2EEE1; border-color:var(--mist);}
+
+  .stamp-wrap{ display:flex; justify-content:center; }
+  .stamp{
+    width:260px; height:260px; position:relative;
+    border:2px solid var(--red); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-9deg);
+    animation:stampin .7s ease-out both;
+  }
+  @keyframes stampin{
+    0%{ transform:rotate(-9deg) scale(1.4); opacity:0;}
+    100%{ transform:rotate(-9deg) scale(1); opacity:1;}
+  }
+  .stamp::before{ content:""; position:absolute; inset:10px; border:1px solid var(--red); border-radius:50%; }
+  .stamp-text{ font-family:'JetBrains Mono', monospace; color:var(--red); text-align:center; letter-spacing:0.08em; }
+  .stamp-text .big{ font-size:16px; font-weight:700; display:block; margin-bottom:6px;}
+  .stamp-text .small{ font-size:9.5px; display:block; opacity:0.85;}
+  .stamp-text .ref{ font-size:9px; margin-top:8px; display:block; opacity:0.7;}
+
+  section{ padding:90px 0; border-bottom:1px solid rgba(140,160,179,0.12); position:relative;}
+  .section-head{ margin-bottom:42px; max-width:640px;}
+  .section-head h2{ font-size:clamp(26px,3vw,34px); margin-top:14px;}
+  .section-head p{ color:var(--mist); margin-top:14px; line-height:1.7; font-size:15px;}
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{ opacity:1; transform:translateY(0);}
+
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ font-size:15px; line-height:1.75; color:#c7d0d9; margin:0 0 16px;}
+  .articles{ display:flex; flex-direction:column; gap:0; border-top:1px solid rgba(140,160,179,0.2);}
+  .article{ padding:18px 0; border-bottom:1px solid rgba(140,160,179,0.2); display:grid; grid-template-columns:98px 1fr; gap:16px; }
+  .article .art-num{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--gold); letter-spacing:0.05em; padding-top:2px; }
+  .article h4{ font-family:'Source Serif 4', serif; color:#F2EEE1; font-size:16px; margin:0 0 6px; font-weight:600; }
+  .article p{ margin:0; font-size:13.5px; color:var(--mist); line-height:1.6;}
+
+  .dossier{ border:1px solid rgba(140,160,179,0.25); margin-bottom:14px; background:var(--navy-900); }
+  .dossier-tab{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:18px;
+    padding:22px 24px; color:inherit;
+  }
+  .dossier-tab:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px;}
+  .dossier-index{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--mist-dim); border:1px solid rgba(140,160,179,0.3); padding:4px 8px; white-space:nowrap; }
+  .dossier-title{ display:flex; flex-direction:column; gap:4px;}
+  .dossier-title h3{ font-size:19px; color:#F2EEE1;}
+  .dossier-ref{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--gold); letter-spacing:0.05em;}
+  .dossier-hint{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--mist-dim); text-transform:uppercase; letter-spacing:0.08em; display:none; }
+  @media (min-width:700px){ .dossier-hint{ display:block; } }
+  .dossier-plus{ width:26px; height:26px; border:1px solid var(--mist-dim); position:relative; flex-shrink:0; transition:transform .3s ease, border-color .3s ease; }
+  .dossier-plus::before, .dossier-plus::after{ content:""; position:absolute; background:var(--mist); left:50%; top:50%; transform:translate(-50%,-50%); }
+  .dossier-plus::before{ width:12px; height:1px;}
+  .dossier-plus::after{ width:1px; height:12px; transition:opacity .25s ease;}
+  .dossier[data-open="true"] .dossier-plus{ transform:rotate(180deg); border-color:var(--gold);}
+  .dossier[data-open="true"] .dossier-plus::after{ opacity:0;}
+
+  .dossier-panel{ max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .dossier-panel-inner{
+    background:var(--paper); color:var(--ink);
+    margin:0 18px 18px; padding:30px 30px 26px;
+    position:relative;
+    box-shadow:0 14px 30px rgba(0,0,0,0.35);
+  }
+  .dossier-panel-inner::before{
+    content:""; position:absolute; top:14px; left:14px; width:22px; height:22px;
+    border-top:2px solid var(--red); border-left:2px solid var(--red); opacity:0.55;
+  }
+  .dossier-panel-inner p.intro{ font-size:14.5px; line-height:1.7; color:#31281c; margin:0 0 20px; max-width:70ch; }
+  .checklist{ list-style:none; padding:0; margin:0 0 20px; display:grid; gap:10px;}
+  .checklist li{ display:grid; grid-template-columns:18px 1fr; gap:10px; font-size:13.5px; line-height:1.55; }
+  .checklist li::before{ content:"✓"; color:var(--red); font-weight:700; font-family:'JetBrains Mono',monospace; font-size:13px; }
+  .checklist b{ color:#1B2430;}
+  .why-title{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:#7a6a3a; margin:0 0 10px; padding-top:14px; border-top:1px solid var(--paper-line);
+  }
+  .why-list{ list-style:none; padding:0; margin:0; display:grid; gap:8px;}
+  .why-list li{ font-size:13px; padding-left:16px; position:relative; color:#3a3226;}
+  .why-list li::before{ content:"—"; position:absolute; left:0; color:#7a6a3a;}
+
+  .diag-grid{ display:grid; grid-template-columns:1fr 320px; gap:56px; align-items:start;}
+  @media (max-width:900px){ .diag-grid{ grid-template-columns:1fr; } }
+  .diag-item{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid rgba(140,160,179,0.2); }
+  .diag-item p{ margin:0; font-size:14.5px; color:#dbe2e8; max-width:44ch;}
+  .toggle{ width:46px; height:26px; border:1px solid var(--mist-dim); position:relative; cursor:pointer; background:transparent; flex-shrink:0; transition:border-color .2s ease; }
+  .toggle .knob{ position:absolute; top:2px; left:2px; width:19px; height:19px; background:var(--mist-dim); transition:left .2s ease, background .2s ease; }
+  .toggle[aria-pressed="true"]{ border-color:var(--gold);}
+  .toggle[aria-pressed="true"] .knob{ left:23px; background:var(--gold);}
+
+  .gauge-card{ border:1px solid rgba(140,160,179,0.25); background:var(--navy-900); padding:26px; text-align:center; position:sticky; top:100px; }
+  .gauge-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em; color:var(--mist-dim); text-transform:uppercase; margin-bottom:14px;}
+  .gauge-score{ font-family:'Source Serif 4',serif; font-size:44px; color:#F2EEE1; margin:10px 0 4px;}
+  .gauge-msg{ font-size:13px; color:var(--mist); min-height:38px; line-height:1.5; margin-bottom:18px;}
+
+  .contact-card{
+    background:var(--navy-900); border:1px solid rgba(140,160,179,0.25);
+    padding:44px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:800px){ .contact-card{ grid-template-columns:1fr; padding:30px;} }
+  .contact-card h2{ font-size:28px; margin-bottom:14px;}
+  .contact-card p{ color:var(--mist); font-size:14.5px; line-height:1.7;}
+  .contact-actions{ display:flex; flex-direction:column; gap:12px;}
+  .contact-line{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border:1px solid rgba(140,160,179,0.3); padding:14px 16px;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#dbe2e8;
+    text-decoration:none; transition:border-color .2s ease, background .2s ease;
+  }
+  .contact-line:hover, .contact-line:focus-visible{ border-color:var(--gold); background:rgba(201,162,39,0.06);}
+  .contact-line span.arrow{ color:var(--gold);}
+  .tag-rdv{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--red);
+    border:1px solid var(--red); padding:5px 10px; margin-top:6px;
+  }
+
+  footer{ padding:34px 0 44px; text-align:center; }
+  footer p{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--mist-dim); letter-spacing:0.04em;}
+
+  section#apropos{scroll-margin-top:70px;}
+  section#services{scroll-margin-top:70px;}
+  section#diagnostic{scroll-margin-top:70px;}
+  section#contact{scroll-margin-top:70px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="mark">TW</span> TWAGIRUMUKIZA</a>
+    <nav class="links">
+      <a href="#apropos">À propos</a>
+      <a href="#services">Dossiers</a>
+      <a href="#diagnostic">Auto-diagnostic</a>
+      <a href="#contact" class="nav-cta">Ouvrir un dossier</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Gouvernance · Risque · Conformité</div>
+        <h1>Conseil, audit &amp; formation<br>en cybersécurité pour<br><em>organisations exigeantes</em></h1>
+        <p class="lede">J’accompagne DSI, RSSI, chefs de projet et organisations dans la sécurisation de leurs systèmes et leur mise en conformité — RGPD, NIS2, DORA, AI Act — avec une méthode agile et pédagogique.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Ouvrir un dossier</a>
+          <a class="btn btn-ghost" href="#services">Consulter les services</a>
+        </div>
+      </div>
+      <div class="stamp-wrap">
+        <div class="stamp">
+          <div class="stamp-text">
+            <span class="big">CONFIDENTIEL</span>
+            <span class="small">GRC &amp; CYBERSÉCURITÉ</span>
+            <span class="ref">DOSSIER N° TW–2026 · PARIS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="eyebrow">Présentation</div>
+          <h2 style="margin-top:14px; font-size:30px;">À propos du dossier</h2>
+          <p style="margin-top:20px;">Consultant en gouvernance, risque et conformité (GRC), formateur en cybersécurité et consultant digital, j’accompagne depuis plusieurs années des organisations publiques et privées dans le renforcement de leur posture de sécurité et leur mise en conformité réglementaire.</p>
+          <p>J’interviens également comme enseignant dans des programmes Master et MBA (gouvernance, audit, cybersécurité) — une pédagogie exigeante et concrète que l’on retrouve dans chaque accompagnement. Mon approche combine rigueur méthodologique, agilité opérationnelle et transmission des compétences, afin que la cybersécurité devienne un véritable atout stratégique pour votre organisation.</p>
+        </div>
+        <div class="reveal">
+          <div class="articles">
+            <div class="article">
+              <div class="art-num mono">ART. 1</div>
+              <div><h4>Satisfaction clientèle</h4><p>Chaque organisation est unique ; les solutions apportées sont personnalisées et adaptées à vos enjeux spécifiques.</p></div>
+            </div>
+            <div class="article">
+              <div class="art-num mono">ART. 2</div>
+              <div><h4>Collaboration active</h4><p>Votre stratégie de cybersécurité se construit ensemble, pour une mise en œuvre efficace et durable.</p></div>
+            </div>
+            <div class="article">
+              <div class="art-num mono">ART. 3</div>
+              <div><h4>Transmission des connaissances</h4><p>Montée en compétences des équipes, pour que la cybersécurité devienne un atout interne.</p></div>
+            </div>
+            <div class="article">
+              <div class="art-num mono">ART. 4</div>
+              <div><h4>Agilité &amp; flexibilité</h4><p>Une gestion de projet en mode agile, qui avance par étapes vers des résultats concrets et mesurables.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Services</div>
+        <h2>Cinq dossiers, une méthode</h2>
+        <p>Chaque dossier se consulte indépendamment. Cliquez sur un intitulé pour l’ouvrir et voir le détail de l’accompagnement proposé.</p>
+      </div>
+
+      <div id="dossier-list">
+        <article class="dossier" data-open="false">
+          <button class="dossier-tab" aria-expanded="false">
+            <span class="dossier-index mono">01</span>
+            <span class="dossier-title">
+              <h3>Audit &amp; recommandations cybersécurité</h3>
+              <span class="dossier-ref">RÉF. MÉTHODE — 6 AXES D’AUDIT</span>
+            </span>
+            <span class="dossier-hint">Consulter</span>
+            <span class="dossier-plus" aria-hidden="true"></span>
+          </button>
+          <div class="dossier-panel">
+            <div class="dossier-panel-inner">
+              <p class="intro">Pour toute entité publique, association ou entreprise souhaitant initier une démarche de sécurisation informatique : un accompagnement personnalisé structuré autour d’un audit de pré-diagnostic, pour identifier vos points forts et vos axes d’amélioration prioritaires.</p>
+              <ul class="checklist">
+                <li><span><b>Gouvernance</b> — structuration et pilotage de votre stratégie de cybersécurité.</span></li>
+                <li><span><b>Sécurité des accès</b> — protection des identifiants et des systèmes d’authentification.</span></li>
+                <li><span><b>Sécurité des postes</b> — renforcement de la protection des équipements et logiciels.</span></li>
+                <li><span><b>Infrastructures &amp; données</b> — prévention des risques liés aux réseaux et informations sensibles.</span></li>
+                <li><span><b>Sensibilisation des utilisateurs</b> — formation et bonnes pratiques pour limiter les risques humains.</span></li>
+                <li><span><b>Réaction aux cyberattaques</b> — anticipation et gestion des incidents pour une meilleure résilience.</span></li>
+              </ul>
+              <p class="why-title">Livrable</p>
+              <ul class="why-list">
+                <li>Un indicateur de maturité pour chaque thématique</li>
+                <li>Une liste de six mesures prioritaires</li>
+                <li>Des ressources complémentaires adaptées à vos enjeux</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="dossier" data-open="false">
+          <button class="dossier-tab" aria-expanded="false">
+            <span class="dossier-index mono">02</span>
+            <span class="dossier-title">
+              <h3>Mise en conformité RGPD</h3>
+              <span class="dossier-ref">RÈGL. (UE) 2016/679</span>
+            </span>
+            <span class="dossier-hint">Consulter</span>
+            <span class="dossier-plus" aria-hidden="true"></span>
+          </button>
+          <div class="dossier-panel">
+            <div class="dossier-panel-inner">
+              <p class="intro">La protection des données personnelles est un enjeu majeur pour toute organisation. Un non-respect du règlement peut entraîner des sanctions financières significatives et nuire durablement à votre réputation.</p>
+              <ul class="checklist">
+                <li><span><b>Audit de conformité</b> — identification des écarts et des actions prioritaires.</span></li>
+                <li><span><b>Mesures obligatoires</b> — registre des traitements, mentions légales, politique de confidentialité.</span></li>
+                <li><span><b>Sensibilisation des équipes</b> — bonnes pratiques et responsabilisation des collaborateurs.</span></li>
+                <li><span><b>Sécurisation des données</b> — protection contre les violations et cyberattaques.</span></li>
+              </ul>
+              <p class="why-title">Pourquoi agir maintenant</p>
+              <ul class="why-list">
+                <li>Éviter les amendes et renforcer la confiance de vos clients</li>
+                <li>Protéger votre entreprise contre les risques juridiques et informatiques</li>
+                <li>Bénéficier d’un accompagnement sur mesure</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="dossier" data-open="false">
+          <button class="dossier-tab" aria-expanded="false">
+            <span class="dossier-index mono">03</span>
+            <span class="dossier-title">
+              <h3>Mise en conformité NIS2</h3>
+              <span class="dossier-ref">DIR. (UE) 2022/2555</span>
+            </span>
+            <span class="dossier-hint">Consulter</span>
+            <span class="dossier-plus" aria-hidden="true"></span>
+          </button>
+          <div class="dossier-panel">
+            <div class="dossier-panel-inner">
+              <p class="intro">La directive NIS2 impose de nouvelles obligations aux entreprises et organisations pour améliorer leur résilience face aux cybermenaces. Anticiper cette mise en conformité permet d’éviter les risques plutôt que de les subir.</p>
+              <ul class="checklist">
+                <li><span><b>Audit de conformité NIS2</b> — évaluation des écarts et des actions à mener.</span></li>
+                <li><span><b>Renforcement de la cybersécurité</b> — protection des infrastructures critiques et des données.</span></li>
+                <li><span><b>Obligations légales</b> — gouvernance, gestion des risques, plan de réponse aux incidents.</span></li>
+                <li><span><b>Sensibilisation &amp; formation</b> — implication des équipes pour une sécurité durable.</span></li>
+              </ul>
+              <p class="why-title">Pourquoi agir dès maintenant</p>
+              <ul class="why-list">
+                <li>Éviter les sanctions et assurer votre conformité réglementaire</li>
+                <li>Renforcer la résilience face aux cyberattaques</li>
+                <li>Gagner en crédibilité auprès de vos clients et partenaires</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="dossier" data-open="false">
+          <button class="dossier-tab" aria-expanded="false">
+            <span class="dossier-index mono">04</span>
+            <span class="dossier-title">
+              <h3>Résilience numérique — DORA</h3>
+              <span class="dossier-ref">RÈGL. (UE) 2022/2554</span>
+            </span>
+            <span class="dossier-hint">Consulter</span>
+            <span class="dossier-plus" aria-hidden="true"></span>
+          </button>
+          <div class="dossier-panel">
+            <div class="dossier-panel-inner">
+              <p class="intro">Le règlement DORA impose aux acteurs du secteur financier de renforcer leur résilience face aux cybermenaces et aux incidents opérationnels. Anticiper cette mise en conformité, c’est transformer une contrainte réglementaire en avantage stratégique.</p>
+              <ul class="checklist">
+                <li><span><b>Audit de conformité</b> — évaluation de votre maturité et des écarts à combler.</span></li>
+                <li><span><b>Renforcement de la cybersécurité</b> — protection des systèmes, gestion des risques, surveillance continue.</span></li>
+                <li><span><b>Plan de gestion des incidents</b> — processus robustes et réponse efficace aux crises.</span></li>
+                <li><span><b>Conformité avec les tiers</b> — sécurisation des relations avec vos prestataires numériques.</span></li>
+              </ul>
+              <p class="why-title">Pourquoi agir maintenant</p>
+              <ul class="why-list">
+                <li>Éviter les sanctions et garantir votre conformité réglementaire</li>
+                <li>Protéger vos systèmes et données contre les cyberattaques</li>
+                <li>Renforcer la confiance de vos clients, partenaires et régulateurs</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="dossier" data-open="false">
+          <button class="dossier-tab" aria-expanded="false">
+            <span class="dossier-index mono">05</span>
+            <span class="dossier-title">
+              <h3>Formation Agile — SCRUM, Lean Startup &amp; Kanban</h3>
+              <span class="dossier-ref">MÉTHODE — SCRUM / LEAN / KANBAN</span>
+            </span>
+            <span class="dossier-hint">Consulter</span>
+            <span class="dossier-plus" aria-hidden="true"></span>
+          </button>
+          <div class="dossier-panel">
+            <div class="dossier-panel-inner">
+              <p class="intro">Dans un environnement où les cybermenaces évoluent sans cesse, les méthodes agiles sont des atouts essentiels pour piloter vos projets de cybersécurité. Que vous soyez DSI, RSSI, chef de projet ou consultant, adoptez des pratiques éprouvées pour réagir rapidement aux incidents.</p>
+              <ul class="checklist">
+                <li><span><b>SCRUM</b> — structurer vos projets cybersécurité avec des sprints courts et une gestion efficace des priorités.</span></li>
+                <li><span><b>Lean Startup</b> — tester rapidement vos stratégies de protection et ajuster votre approche selon les risques réels.</span></li>
+                <li><span><b>Kanban</b> — visualiser le cycle de vie des menaces et fluidifier la gestion des incidents.</span></li>
+              </ul>
+              <p class="why-title">Pourquoi suivre cette formation</p>
+              <ul class="why-list">
+                <li>Accélérer vos projets grâce à une approche itérative et flexible</li>
+                <li>Renforcer la résilience face aux cyberattaques</li>
+                <li>Améliorer la coordination entre équipes IT et sécurité</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnostic">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Auto-diagnostic express</div>
+        <h2>Où en est votre organisation ?</h2>
+        <p>Cinq questions pour une première estimation de votre niveau de maturité en cybersécurité. Indicatif — un audit complet affine ce résultat.</p>
+      </div>
+      <div class="diag-grid">
+        <div class="reveal" id="diag-questions">
+          <div class="diag-item">
+            <p>Votre gouvernance cybersécurité est-elle formalisée (rôles, responsabilités, politique écrite) ?</p>
+            <button class="toggle" role="switch" aria-pressed="false" aria-label="Gouvernance formalisée"><span class="knob"></span></button>
+          </div>
+          <div class="diag-item">
+            <p>L’authentification renforcée (MFA) est-elle déployée sur vos accès sensibles ?</p>
+            <button class="toggle" role="switch" aria-pressed="false" aria-label="Authentification renforcée"><span class="knob"></span></button>
+          </div>
+          <div class="diag-item">
+            <p>Vos postes et logiciels sont-ils maintenus à jour de façon systématique ?</p>
+            <button class="toggle" role="switch" aria-pressed="false" aria-label="Postes à jour"><span class="knob"></span></button>
+          </div>
+          <div class="diag-item">
+            <p>Vos sauvegardes sont-elles testées régulièrement (restauration vérifiée) ?</p>
+            <button class="toggle" role="switch" aria-pressed="false" aria-label="Sauvegardes testées"><span class="knob"></span></button>
+          </div>
+          <div class="diag-item">
+            <p>Vos équipes bénéficient-elles d’une sensibilisation régulière aux risques cyber ?</p>
+            <button class="toggle" role="switch" aria-pressed="false" aria-label="Sensibilisation régulière"><span class="knob"></span></button>
+          </div>
+        </div>
+        <div class="reveal gauge-card">
+          <div class="gauge-label">Indicateur de maturité</div>
+          <svg width="160" height="90" viewBox="0 0 160 90" style="margin:0 auto;">
+            <path d="M15,85 A65,65 0 0,1 145,85" fill="none" stroke="#223a56" stroke-width="10" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M15,85 A65,65 0 0,1 145,85" fill="none" stroke="#C9A227" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="204" stroke-dashoffset="204"/>
+          </svg>
+          <div class="gauge-score" id="gaugeScore">0<span style="font-size:20px;color:var(--mist-dim);">/100</span></div>
+          <div class="gauge-msg" id="gaugeMsg">Répondez aux cinq questions pour obtenir votre estimation.</div>
+          <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Recevoir mon rapport</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <div class="eyebrow">Prochaine étape</div>
+          <h2>Ouvrons votre dossier</h2>
+          <p>Chaque organisation avance à son rythme et selon ses priorités. Que vous souhaitiez démarrer par un audit, une mise en conformité ciblée ou une formation pour vos équipes, je vous propose un premier échange pour construire ensemble une feuille de route adaptée.</p>
+          <span class="tag-rdv">Sur rendez-vous uniquement · Paris</span>
+        </div>
+        <div class="contact-actions">
+          <a class="contact-line" href="mailto:Inno.twa@gmail.com?subject=Demande%20de%20rendez-vous%20%E2%80%94%20GRC%20%26%20Cybers%C3%A9curit%C3%A9">
+            <span>Inno.twa@gmail.com</span><span class="arrow">↗</span>
+          </a>
+          <a class="contact-line" href="https://www.linkedin.com/in/innocent-twagirumukiza" target="_blank" rel="noopener">
+            <span>LinkedIn — Innocent Twagirumukiza</span><span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>TWAGIRUMUKIZA — GRC &amp; CYBERSÉCURITÉ — DOSSIER CONSULTABLE SUR RENDEZ-VOUS</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.dossier').forEach(function(dossier){
+    var tab = dossier.querySelector('.dossier-tab');
+    var panel = dossier.querySelector('.dossier-panel');
+    tab.addEventListener('click', function(){
+      var isOpen = dossier.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.dossier').forEach(function(d){
+        if(d !== dossier){
+          d.setAttribute('data-open','false');
+          d.querySelector('.dossier-tab').setAttribute('aria-expanded','false');
+          d.querySelector('.dossier-panel').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        dossier.setAttribute('data-open','false');
+        tab.setAttribute('aria-expanded','false');
+        panel.style.maxHeight = null;
+      } else {
+        dossier.setAttribute('data-open','true');
+        tab.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  var score = 0;
+  var toggles = document.querySelectorAll('#diag-questions .toggle');
+  var scoreEl = document.getElementById('gaugeScore');
+  var msgEl = document.getElementById('gaugeMsg');
+  var arc = document.getElementById('gaugeArc');
+  var ARC_LEN = 204;
+
+  function messageFor(s){
+    if(s === 0) return "Répondez aux cinq questions pour obtenir votre estimation.";
+    if(s <= 40) return "Marge de progression importante — un audit de pré-diagnostic permettra de prioriser vos actions.";
+    if(s <= 70) return "Des bases sont posées : plusieurs axes méritent d’être renforcés.";
+    return "Bon niveau de maturité : affinons les derniers détails ensemble.";
+  }
+
+  function updateGauge(){
+    scoreEl.childNodes[0].nodeValue = score;
+    msgEl.textContent = messageFor(score);
+    var offset = ARC_LEN - (ARC_LEN * (score/100));
+    arc.style.transition = 'stroke-dashoffset .5s ease';
+    arc.style.strokeDashoffset = offset;
+  }
+
+  toggles.forEach(function(t){
+    t.addEventListener('click', function(){
+      var pressed = t.getAttribute('aria-pressed') === 'true';
+      t.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      score += pressed ? -20 : 20;
+      score = Math.max(0, Math.min(100, score));
+      updateGauge();
+    });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+
+</body>
+</html>
